@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>中小企业智能客服与工单处理 Agent</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-mark">A</span>
+          <div>
+            <h1>客服工单 Agent</h1>
+            <p>多 Agent 协作 Demo</p>
+          </div>
+        </div>
+
+        <nav class="nav-tabs" aria-label="工作区">
+          <button class="nav-tab active" data-view="console">对话处理</button>
+          <button class="nav-tab" data-view="tickets">工单中心</button>
+          <button class="nav-tab" data-view="knowledge">知识沉淀</button>
+        </nav>
+
+        <section class="side-panel">
+          <h2>示例场景</h2>
+          <button class="scenario" data-message="我的 A100 设备又坏了，屏幕一直显示 E12，昨天还可以用。">产品故障</button>
+          <button class="scenario" data-message="订单 SO-20260501 怎么还没到？客户比较着急。">订单查询</button>
+          <button class="scenario" data-message="我要申请上个月购买服务的发票，需要怎么操作？">发票申请</button>
+          <button class="scenario" data-message="我想退款，买了三天还没有拆封。">退款售后</button>
+        </section>
+      </aside>
+
+      <main class="workspace">
+        <section class="view active" id="console-view">
+          <header class="workspace-header">
+            <div>
+              <p class="eyebrow">Agent Console</p>
+              <h2>智能问答、追问、建单与质检</h2>
+            </div>
+            <div class="header-actions">
+              <button id="reset-demo" class="ghost-button">重置</button>
+              <button id="export-state" class="primary-button">导出 JSON</button>
+            </div>
+          </header>
+
+          <div class="console-grid">
+            <section class="chat-panel">
+              <div class="chat-stream" id="chat-stream" aria-live="polite"></div>
+              <form class="composer" id="composer">
+                <textarea id="message-input" rows="3" placeholder="输入客户问题，例如：订单怎么还没到？"></textarea>
+                <button class="primary-button" type="submit">发送</button>
+              </form>
+            </section>
+
+            <section class="insight-panel">
+              <div class="metric-row">
+                <div>
+                  <span id="intent-label">待识别</span>
+                  <small>意图类型</small>
+                </div>
+                <div>
+                  <span id="priority-label">-</span>
+                  <small>优先级</small>
+                </div>
+                <div>
+                  <span id="department-label">-</span>
+                  <small>责任部门</small>
+                </div>
+              </div>
+
+              <article class="agent-card">
+                <h3>Agent 编排轨迹</h3>
+                <ol id="agent-trace" class="trace-list"></ol>
+              </article>
+
+              <article class="agent-card">
+                <h3>检索依据</h3>
+                <div id="retrieval-list" class="retrieval-list"></div>
+              </article>
+
+              <article class="agent-card">
+                <h3>质检结果</h3>
+                <ul id="quality-list" class="quality-list"></ul>
+              </article>
+            </section>
+          </div>
+        </section>
+
+        <section class="view" id="tickets-view">
+          <header class="workspace-header">
+            <div>
+              <p class="eyebrow">Ticket Center</p>
+              <h2>结构化工单与跨部门分派</h2>
+            </div>
+          </header>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>编号</th>
+                  <th>标题</th>
+                  <th>类型</th>
+                  <th>优先级</th>
+                  <th>部门</th>
+                  <th>状态</th>
+                  <th>建议</th>
+                </tr>
+              </thead>
+              <tbody id="ticket-table"></tbody>
+            </table>
+          </div>
+        </section>
+
+        <section class="view" id="knowledge-view">
+          <header class="workspace-header">
+            <div>
+              <p class="eyebrow">Knowledge Base</p>
+              <h2>高频问题与已解决工单沉淀</h2>
+            </div>
+          </header>
+          <div class="knowledge-layout">
+            <section>
+              <h3>当前知识库</h3>
+              <div id="knowledge-list" class="knowledge-list"></div>
+            </section>
+            <section>
+              <h3>建议新增条目</h3>
+              <div id="knowledge-drafts" class="knowledge-list"></div>
+            </section>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast" id="toast" role="status"></div>
+    <script src="./app.js"></script>
+  </body>
+</html>
